@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>{{ title }}</h1>
+      <p>Staff Dashboard</p>
+    </header>
+
+    <section class="stats">
+      <div class="card">
+        <span>Total Appointments</span>
+        <strong>{{ total }}</strong>
+      </div>
+      <div class="card">
+        <span>Scheduled</span>
+        <strong>{{ scheduled }}</strong>
+      </div>
+      <div class="card">
+        <span>Confirmed</span>
+        <strong>{{ confirmed }}</strong>
+      </div>
+      <div class="card">
+        <span>Cancelled</span>
+        <strong>{{ cancelled }}</strong>
+      </div>
+      <div class="card danger">
+        <span>Opted Out</span>
+        <strong>{{ opted_out }}</strong>
+      </div>
+      <div class="card warning">
+        <span>Failed/Blocked</span>
+        <strong>{{ failed_count }}</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Appointments</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Resident</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Phone</th>
+            <th>Opt Out</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in appointments %}
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.resident_name }}</td>
+            <td>{{ item.service_type }}</td>
+            <td>{{ item.appointment_datetime }}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ item.phone_number or 'N/A' }}</td>
+            <td>{{ item.opt_out }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2>Reminder Log</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Appointment</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Sent At</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in reminder_log %}
+            <tr>
+              <td>{{ item.appointment_id }}</td>
+              <td>{{ item.reminder_type }}</td>
+              <td>{{ item.status }}</td>
+              <td>{{ item.sent_at }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Resident Contact Preferences</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Resident ID</th>
+              <th>Preferred Channel</th>
+              <th>Language</th>
+              <th>Opt Out</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in contacts %}
+            <tr>
+              <td>{{ item.resident_id }}</td>
+              <td>{{ item.preferred_channel }}</td>
+              <td>{{ item.preferred_language }}</td>
+              <td>{{ item.opt_out }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Preferences</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Resident</th>
+            <th>Category</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in preferences %}
+          <tr>
+            <td>{{ item.resident_id }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.value }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>
